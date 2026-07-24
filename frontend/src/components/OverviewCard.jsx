@@ -1,23 +1,15 @@
 function OverviewCard({ title, value }) {
   return (
-    <div
-      style={{
-        background: "white",
-        borderRadius: "16px",
-        padding: "20px",
-        boxShadow: "0 2px 10px rgba(0,0,0,0.08)",
-      }}
-    >
-      <h3>{title}</h3>
+    <div className="card-linear p-5">
 
-      <h1
-        style={{
-          color: "#16a34a",
-          marginTop: "10px",
-        }}
-      >
+      <div className="text-xs font-semibold uppercase text-slate-500">
+        {title}
+      </div>
+
+      <div className="text-2xl font-bold font-mono mt-2">
         {value}
-      </h1>
+      </div>
+
     </div>
   );
 }

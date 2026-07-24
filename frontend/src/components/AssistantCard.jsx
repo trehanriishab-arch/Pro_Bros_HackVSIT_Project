@@ -5,39 +5,27 @@ function AssistantCard({ title, description, icon, path }) {
 
   return (
     <div
-      style={{
-        background: "white",
-        borderRadius: "16px",
-        padding: "20px",
-        boxShadow: "0 2px 10px rgba(0,0,0,0.08)",
-        display: "flex",
-        flexDirection: "column",
-        justifyContent: "space-between",
-      }}
+      className="bg-white rounded-xl border border-slate-200 p-5 hover:shadow-lg transition-all duration-200 flex flex-col justify-between"
     >
       <div>
-        <h2 style={{ fontSize: "24px" }}>
-          {icon} {title}
+        <div className="text-3xl mb-3">
+          {icon}
+        </div>
+
+        <h2 className="text-lg font-semibold text-slate-800">
+          {title}
         </h2>
 
-        <p style={{ color: "#666", marginTop: "10px" }}>
+        <p className="text-sm text-slate-500 mt-2">
           {description}
         </p>
       </div>
 
       <button
         onClick={() => navigate(path)}
-        style={{
-          marginTop: "20px",
-          padding: "12px",
-          background: "#16a34a",
-          color: "white",
-          border: "none",
-          borderRadius: "10px",
-          cursor: "pointer",
-        }}
+        className="mt-6 w-full bg-slate-900 hover:bg-slate-800 text-white py-2 rounded-lg font-medium transition"
       >
-        Open
+        Open Assistant →
       </button>
     </div>
   );
