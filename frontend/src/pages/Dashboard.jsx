@@ -17,41 +17,39 @@ function Dashboard() {
             Welcome to SustainEdu 👋
           </h1>
 
-          <p className="text-slate-500 mt-3 mb-8 max-w-3xl">
-            Discover the best courses from across the internet, track your
-            learning journey, manage your study schedule and stay on top of
-            your student finances — all from one platform.
+          <p className="text-slate-500 mt-3 mb-8">
+            Choose an assistant to continue your journey.
           </p>
 
-          {/* Main Modules */}
+          {/* Assistant Cards */}
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
 
             <AssistantCard
-              title="Explore Courses"
-              icon="📚"
-              description="Browse learning resources from multiple platforms."
-              path="/education"
-            />
-
-            <AssistantCard
-              title="My Learning"
-              icon="🎓"
-              description="Track enrolled courses and monitor your progress."
-              path="/my-learning"
-            />
-
-            <AssistantCard
-              title="Student Finance"
+              title="Finance"
               icon="💰"
-              description="Manage budget, expenses and education costs."
+              description="Track income, expenses, savings and manage your budget."
               path="/finance"
             />
 
             <AssistantCard
-              title="Study Planner"
-              icon="📅"
-              description="Organize tasks, deadlines and study sessions."
+              title="Education"
+              icon="📚"
+              description="Discover courses, notes, quizzes and learning resources."
+              path="/education"
+            />
+
+            <AssistantCard
+              title="Investments"
+              icon="📈"
+              description="Learn investing and monitor your investment portfolio."
+              path="/investments"
+            />
+
+            <AssistantCard
+              title="Time Management"
+              icon="⏰"
+              description="Organize your schedule, tasks and daily productivity."
               path="/timemanagement"
             />
 
