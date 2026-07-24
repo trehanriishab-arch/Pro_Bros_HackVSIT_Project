@@ -1,31 +1,70 @@
+import { useEffect, useState } from "react";
 import SideBar from "../components/SideBar";
 import TopBar from "../components/TopBar";
+import { useAuth } from "../context/AuthContext";
+import { updateUser } from "../utils/storage";
 
 function Profile() {
-  const skills = [
-    "Python",
-    "Machine Learning",
-    "React",
-    "Power BI",
-    "SQL",
-    "Java",
-    "C",
-    "Data Visualization",
-  ];
+  const { user, refreshUser } = useAuth();
 
-  const achievements = [
-    "🏆 Genpact Intern",
-    "🥈 2nd Place - ExamEcho Hackathon",
-    "📚 38 Learning Modules Completed",
-    "🔥 14 Day Learning Streak",
-  ];
+  const [profile, setProfile] = useState({
+    name: "",
+    age: "",
+    college: "",
+    degree: "",
+    bio: "",
+    skills: "",
+    goal: "",
+  });
 
-  const goals = [
-    "Complete AIML Degree",
-    "Master Full Stack Development",
-    "Build 10 AI Projects",
-    "Get a PPO",
-  ];
+  useEffect(() => {
+    if (user) {
+      setProfile({
+        name: user.profile?.name || "",
+        age: user.profile?.age || "",
+        college: user.profile?.college || "",
+        degree: user.profile?.degree || "",
+        bio: user.profile?.bio || "",
+        skills: Array.isArray(user.profile?.skills)
+          ? user.profile.skills.join(", ")
+          : "",
+        goal: user.profile?.goal || "",
+      });
+    }
+  }, [user]);
+
+  const handleChange = (e) => {
+    setProfile({
+      ...profile,
+      [e.target.name]: e.target.value,
+    });
+  };
+
+  const handleSave = () => {
+    const updatedUser = {
+      ...user,
+      profile: {
+        ...profile,
+        skills: profile.skills
+          .split(",")
+          .map((s) => s.trim())
+          .filter(Boolean),
+      },
+    };
+
+    updateUser(user.email, updatedUser);
+    refreshUser();
+
+    alert("Profile Saved Successfully!");
+  };
+
+  if (!user) {
+    return (
+      <div className="flex items-center justify-center h-screen text-2xl">
+        Loading...
+      </div>
+    );
+  }
 
   return (
     <div className="flex min-h-screen bg-slate-100">
@@ -35,171 +74,138 @@ function Profile() {
         <TopBar />
 
         <div className="p-8">
-          <h1 className="text-3xl font-bold text-slate-800">
+
+          <h1 className="text-3xl font-bold">
             My Profile
           </h1>
 
           <p className="text-slate-500 mt-2 mb-8">
-            Track your learning journey and achievements.
+            Complete your profile to personalize SustainEdu.
           </p>
 
-          {/* Profile Card */}
+          <div className="bg-white rounded-2xl shadow p-8">
 
-          <div className="bg-white rounded-2xl shadow p-8 flex flex-col md:flex-row items-center gap-8">
+            <div className="grid md:grid-cols-2 gap-6">
 
-            <div className="w-36 h-36 rounded-full bg-emerald-600 text-white flex items-center justify-center text-5xl font-bold">
-              R
-            </div>
+              <div>
+                <label className="font-semibold">
+                  Full Name
+                </label>
 
-            <div className="flex-1">
+                <input
+                  className="w-full mt-2 border rounded-lg p-3"
+                  name="name"
+                  value={profile.name}
+                  onChange={handleChange}
+                />
+              </div>
 
-              <h2 className="text-3xl font-bold">
-                Riishab Trehan
-              </h2>
+              <div>
+                <label className="font-semibold">
+                  Email
+                </label>
 
-              <p className="text-slate-500 mt-2">
-                B.Tech Artificial Intelligence & Machine Learning
-              </p>
+                <input
+                  className="w-full mt-2 border rounded-lg p-3 bg-slate-100"
+                  value={user.email}
+                  disabled
+                />
+              </div>
 
-              <p className="text-slate-500">
-                Vivekananda Institute of Professional Studies
-              </p>
+              <div>
+                <label className="font-semibold">
+                  Age
+                </label>
 
-              <div className="flex flex-wrap gap-3 mt-6">
+                <input
+                  className="w-full mt-2 border rounded-lg p-3"
+                  name="age"
+                  value={profile.age}
+                  onChange={handleChange}
+                />
+              </div>
 
-                <span className="bg-emerald-100 text-emerald-700 px-4 py-2 rounded-full">
-                  AIML
-                </span>
+              <div>
+                <label className="font-semibold">
+                  College
+                </label>
 
-                <span className="bg-blue-100 text-blue-700 px-4 py-2 rounded-full">
-                  React Developer
-                </span>
+                <input
+                  className="w-full mt-2 border rounded-lg p-3"
+                  name="college"
+                  value={profile.college}
+                  onChange={handleChange}
+                />
+              </div>
+                            <div>
+                <label className="font-semibold">
+                  Degree
+                </label>
 
-                <span className="bg-purple-100 text-purple-700 px-4 py-2 rounded-full">
-                  AI Enthusiast
-                </span>
-
+                <input
+                  className="w-full mt-2 border rounded-lg p-3"
+                  name="degree"
+                  value={profile.degree}
+                  onChange={handleChange}
+                />
               </div>
 
             </div>
 
-          </div>
+            <div className="mt-6">
 
-          {/* Stats */}
+              <label className="font-semibold">
+                Bio
+              </label>
 
-          <div className="grid md:grid-cols-4 gap-5 mt-8">
-
-            <div className="bg-white rounded-xl shadow p-6">
-              <p className="text-slate-500">Courses</p>
-              <h2 className="text-3xl font-bold mt-2">
-                38
-              </h2>
-            </div>
-
-            <div className="bg-white rounded-xl shadow p-6">
-              <p className="text-slate-500">Projects</p>
-              <h2 className="text-3xl font-bold mt-2">
-                12
-              </h2>
-            </div>
-
-            <div className="bg-white rounded-xl shadow p-6">
-              <p className="text-slate-500">Certificates</p>
-              <h2 className="text-3xl font-bold mt-2">
-                8
-              </h2>
-            </div>
-
-            <div className="bg-white rounded-xl shadow p-6">
-              <p className="text-slate-500">Learning Streak</p>
-              <h2 className="text-3xl font-bold text-orange-500 mt-2">
-                🔥 14
-              </h2>
-            </div>
-
-          </div>
-
-          {/* Skills */}
-
-          <div className="bg-white rounded-xl shadow p-6 mt-8">
-
-            <h2 className="text-2xl font-bold mb-5">
-              Skills
-            </h2>
-
-            <div className="flex flex-wrap gap-3">
-
-              {skills.map((skill) => (
-                <span
-                  key={skill}
-                  className="bg-slate-100 px-4 py-2 rounded-full hover:bg-emerald-100 transition"
-                >
-                  {skill}
-                </span>
-              ))}
+              <textarea
+                rows={4}
+                className="w-full mt-2 border rounded-lg p-3"
+                name="bio"
+                value={profile.bio}
+                onChange={handleChange}
+              />
 
             </div>
 
-          </div>
+            <div className="mt-6">
 
-          {/* Achievements */}
+              <label className="font-semibold">
+                Skills
+              </label>
 
-          <div className="bg-white rounded-xl shadow p-6 mt-8">
-
-            <h2 className="text-2xl font-bold mb-5">
-              Achievements
-            </h2>
-
-            <div className="space-y-4">
-
-              {achievements.map((achievement) => (
-                <div
-                  key={achievement}
-                  className="border rounded-lg p-4 hover:bg-slate-50"
-                >
-                  {achievement}
-                </div>
-              ))}
+              <input
+                className="w-full mt-2 border rounded-lg p-3"
+                placeholder="Python, React, SQL"
+                name="skills"
+                value={profile.skills}
+                onChange={handleChange}
+              />
 
             </div>
 
-          </div>
+            <div className="mt-6">
 
-          {/* Goals */}
+              <label className="font-semibold">
+                Career Goal
+              </label>
 
-          <div className="bg-white rounded-xl shadow p-6 mt-8">
-
-            <h2 className="text-2xl font-bold mb-5">
-              Career Goals
-            </h2>
-
-            <div className="space-y-5">
-
-              {goals.map((goal, index) => (
-
-                <div key={goal}>
-
-                  <div className="flex justify-between mb-2">
-                    <span>{goal}</span>
-                    <span>{(index + 1) * 20}%</span>
-                  </div>
-
-                  <div className="w-full bg-slate-200 rounded-full h-3">
-
-                    <div
-                      className="bg-emerald-600 h-3 rounded-full"
-                      style={{
-                        width: `${(index + 1) * 20}%`,
-                      }}
-                    ></div>
-
-                  </div>
-
-                </div>
-
-              ))}
+              <textarea
+                rows={3}
+                className="w-full mt-2 border rounded-lg p-3"
+                name="goal"
+                value={profile.goal}
+                onChange={handleChange}
+              />
 
             </div>
+
+            <button
+              onClick={handleSave}
+              className="mt-8 bg-emerald-600 hover:bg-emerald-700 text-white px-8 py-3 rounded-lg font-semibold"
+            >
+              Save Profile
+            </button>
 
           </div>
 

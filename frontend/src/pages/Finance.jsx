@@ -1,43 +1,15 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, useEffect } from "react";
 
 import SideBar from "../components/SideBar";
 import TopBar from "../components/TopBar";
 
+import { useAuth } from "../context/AuthContext";
+import { updateUser } from "../utils/storage";
+
 function Finance() {
-  const [transactions, setTransactions] = useState([
-    {
-      id: 1,
-      type: "Income",
-      title: "Salary",
-      category: "Job",
-      amount: 85000,
-      date: "2026-07-01",
-    },
-    {
-      id: 2,
-      type: "Expense",
-      title: "Groceries",
-      category: "Food",
-      amount: 3500,
-      date: "2026-07-03",
-    },
-    {
-      id: 3,
-      type: "Expense",
-      title: "Netflix",
-      category: "Entertainment",
-      amount: 649,
-      date: "2026-07-05",
-    },
-    {
-      id: 4,
-      type: "Expense",
-      title: "Electricity Bill",
-      category: "Utilities",
-      amount: 2200,
-      date: "2026-07-07",
-    },
-  ]);
+  const { user, refreshUser } = useAuth();
+  const [transactions, setTransactions] = useState([]);
+
 
   const [form, setForm] = useState({
     type: "Expense",
@@ -46,6 +18,12 @@ function Finance() {
     amount: "",
     date: "",
   });
+
+  useEffect(() => {
+  if (user) {
+    setTransactions(user.finance?.transactions || []);
+  }
+}, [user]);
 
   const summary = useMemo(() => {
     const income = transactions
@@ -75,32 +53,51 @@ function Finance() {
   };
 
   const addTransaction = () => {
-    if (
-      !form.title ||
-      !form.category ||
-      !form.amount ||
-      !form.date
-    ) {
-      alert("Please fill all fields.");
-      return;
-    }
+  if (
+    !form.title ||
+    !form.category ||
+    !form.amount ||
+    !form.date
+  ) {
+    alert("Please fill all fields.");
+    return;
+  }
 
-    setTransactions((prev) => [
-      {
-        id: Date.now(),
-        ...form,
-      },
-      ...prev,
-    ]);
+  const updatedTransactions = [
+    {
+      id: Date.now(),
+      ...form,
+    },
+    ...transactions,
+  ];
 
-    setForm({
-      type: "Expense",
-      title: "",
-      category: "",
-      amount: "",
-      date: "",
-    });
+  setTransactions(updatedTransactions);
+
+  const updatedUser = {
+    ...user,
+    finance: {
+      transactions: updatedTransactions,
+    },
   };
+
+  updateUser(user.email, updatedUser);
+  refreshUser();
+
+  setForm({
+    type: "Expense",
+    title: "",
+    category: "",
+    amount: "",
+    date: "",
+  });
+};
+if (!user) {
+  return (
+    <div className="flex items-center justify-center h-screen text-2xl">
+      Loading...
+    </div>
+  );
+}
 
   return (
     <div className="flex min-h-screen bg-slate-100">
@@ -134,11 +131,13 @@ function Finance() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
 
             <div className="bg-white rounded-xl shadow-sm p-6">
-              <p className="text-slate-500 text-sm">Income</p>
+               <p className="text-slate-500 text-sm">
+                Transactions
+               </p>
 
-              <h2 className="text-3xl font-bold mt-3 text-emerald-600">
-                ₹{summary.income.toLocaleString()}
-              </h2>
+               <h2 className="text-3xl font-bold mt-3 text-green-600">
+                 {transactions.length}
+               </h2>
             </div>
 
             <div className="bg-white rounded-xl shadow-sm p-6">
@@ -198,211 +197,211 @@ function Finance() {
                 className="border rounded-lg p-3"
               />
 
-              <input
-                type="text"
-                name="category"
-                placeholder="Category"
-                value={form.category}
-                onChange={handleChange}
-                className="border rounded-lg p-3"
-              />
-                            <input
-                type="number"
-                name="amount"
-                placeholder="Amount"
-                value={form.amount}
-                onChange={handleChange}
-                className="border rounded-lg p-3"
-              />
+                <input
+                  type="text"
+                  name="category"
+                  placeholder="Category"
+                  value={form.category}
+                  onChange={handleChange}
+                  className="border rounded-lg p-3"
+                />
+                              <input
+                  type="number"
+                  name="amount"
+                  placeholder="Amount"
+                  value={form.amount}
+                  onChange={handleChange}
+                  className="border rounded-lg p-3"
+                />
 
-              <input
-                type="date"
-                name="date"
-                value={form.date}
-                onChange={handleChange}
-                className="border rounded-lg p-3"
-              />
+                <input
+                  type="date"
+                  name="date"
+                  value={form.date}
+                  onChange={handleChange}
+                  className="border rounded-lg p-3"
+                />
+
+              </div>
 
             </div>
 
-          </div>
+            {/* Budget & Savings */}
 
-          {/* Budget & Savings */}
+            <div className="grid lg:grid-cols-2 gap-6 mb-10">
 
-          <div className="grid lg:grid-cols-2 gap-6 mb-10">
+              <div className="bg-white rounded-xl shadow-sm p-6">
+                <h2 className="text-xl font-semibold mb-5">
+                  Monthly Budget
+                </h2>
 
-            <div className="bg-white rounded-xl shadow-sm p-6">
+                <div className="space-y-4">
+
+                  <div>
+                    <div className="flex justify-between text-sm mb-2">
+                      <span>Budget Used</span>
+                      <span>68%</span>
+                    </div>
+
+                    <div className="w-full bg-slate-200 rounded-full h-3">
+                      <div className="bg-red-500 h-3 rounded-full w-[68%]"></div>
+                    </div>
+                  </div>
+
+                  <div className="text-sm text-slate-500">
+                    ₹68,000 spent from a monthly budget of ₹1,00,000.
+                  </div>
+
+                </div>
+              </div>
+
+              <div className="bg-white rounded-xl shadow-sm p-6">
+                <h2 className="text-xl font-semibold mb-5">
+                  Savings Goal
+                </h2>
+
+                <div className="space-y-4">
+
+                  <div>
+                    <div className="flex justify-between text-sm mb-2">
+                      <span>Goal Progress</span>
+                      <span>74%</span>
+                    </div>
+
+                    <div className="w-full bg-slate-200 rounded-full h-3">
+                      <div className="bg-emerald-500 h-3 rounded-full w-[74%]"></div>
+                    </div>
+                  </div>
+
+                  <div className="text-sm text-slate-500">
+                    ₹74,000 saved out of ₹1,00,000 target.
+                  </div>
+
+                </div>
+              </div>
+
+            </div>
+
+            {/* AI Insights */}
+
+            <div className="bg-white rounded-xl shadow-sm p-6 mb-10">
+
               <h2 className="text-xl font-semibold mb-5">
-                Monthly Budget
+                AI Finance Insights
               </h2>
 
               <div className="space-y-4">
 
-                <div>
-                  <div className="flex justify-between text-sm mb-2">
-                    <span>Budget Used</span>
-                    <span>68%</span>
-                  </div>
-
-                  <div className="w-full bg-slate-200 rounded-full h-3">
-                    <div className="bg-red-500 h-3 rounded-full w-[68%]"></div>
-                  </div>
+                <div className="rounded-lg bg-emerald-50 border border-emerald-200 p-4">
+                  ✅ Great job! Your savings rate is higher than last month.
                 </div>
 
-                <div className="text-sm text-slate-500">
-                  ₹68,000 spent from a monthly budget of ₹1,00,000.
+                <div className="rounded-lg bg-yellow-50 border border-yellow-200 p-4">
+                  ⚠ Entertainment spending increased by 18%.
+                </div>
+
+                <div className="rounded-lg bg-blue-50 border border-blue-200 p-4">
+                  💡 Investing ₹5,000 monthly could significantly grow your wealth.
                 </div>
 
               </div>
+
             </div>
+                      {/* Transactions Table */}
 
             <div className="bg-white rounded-xl shadow-sm p-6">
-              <h2 className="text-xl font-semibold mb-5">
-                Savings Goal
-              </h2>
 
-              <div className="space-y-4">
+              <div className="flex items-center justify-between mb-6">
 
-                <div>
-                  <div className="flex justify-between text-sm mb-2">
-                    <span>Goal Progress</span>
-                    <span>74%</span>
-                  </div>
+                <h2 className="text-xl font-semibold">
+                  Recent Transactions
+                </h2>
 
-                  <div className="w-full bg-slate-200 rounded-full h-3">
-                    <div className="bg-emerald-500 h-3 rounded-full w-[74%]"></div>
-                  </div>
-                </div>
-
-                <div className="text-sm text-slate-500">
-                  ₹74,000 saved out of ₹1,00,000 target.
-                </div>
+                <span className="text-sm text-slate-500">
+                  {transactions.length} Transactions
+                </span>
 
               </div>
-            </div>
 
-          </div>
+              <div className="overflow-x-auto">
 
-          {/* AI Insights */}
+                <table className="w-full">
 
-          <div className="bg-white rounded-xl shadow-sm p-6 mb-10">
+                  <thead>
 
-            <h2 className="text-xl font-semibold mb-5">
-              AI Finance Insights
-            </h2>
+                    <tr className="border-b">
 
-            <div className="space-y-4">
-
-              <div className="rounded-lg bg-emerald-50 border border-emerald-200 p-4">
-                ✅ Great job! Your savings rate is higher than last month.
-              </div>
-
-              <div className="rounded-lg bg-yellow-50 border border-yellow-200 p-4">
-                ⚠ Entertainment spending increased by 18%.
-              </div>
-
-              <div className="rounded-lg bg-blue-50 border border-blue-200 p-4">
-                💡 Investing ₹5,000 monthly could significantly grow your wealth.
-              </div>
-
-            </div>
-
-          </div>
-                    {/* Transactions Table */}
-
-          <div className="bg-white rounded-xl shadow-sm p-6">
-
-            <div className="flex items-center justify-between mb-6">
-
-              <h2 className="text-xl font-semibold">
-                Recent Transactions
-              </h2>
-
-              <span className="text-sm text-slate-500">
-                {transactions.length} Transactions
-              </span>
-
-            </div>
-
-            <div className="overflow-x-auto">
-
-              <table className="w-full">
-
-                <thead>
-
-                  <tr className="border-b">
-
-                    <th className="text-left py-3">Title</th>
-                    <th className="text-left py-3">Category</th>
-                    <th className="text-left py-3">Type</th>
-                    <th className="text-left py-3">Amount</th>
-                    <th className="text-left py-3">Date</th>
-
-                  </tr>
-
-                </thead>
-
-                <tbody>
-
-                  {transactions.map((item) => (
-
-                    <tr
-                      key={item.id}
-                      className="border-b hover:bg-slate-50 transition"
-                    >
-
-                      <td className="py-4 font-medium">
-                        {item.title}
-                      </td>
-
-                      <td className="py-4 text-slate-600">
-                        {item.category}
-                      </td>
-
-                      <td className="py-4">
-
-                        <span
-                          className={`px-3 py-1 rounded-full text-xs font-semibold ${
-                            item.type === "Income"
-                              ? "bg-emerald-100 text-emerald-700"
-                              : "bg-red-100 text-red-700"
-                          }`}
-                        >
-                          {item.type}
-                        </span>
-
-                      </td>
-
-                      <td
-                        className={`py-4 font-semibold ${
-                          item.type === "Income"
-                            ? "text-emerald-600"
-                            : "text-red-500"
-                        }`}
-                      >
-                        ₹{item.amount.toLocaleString()}
-                      </td>
-
-                      <td className="py-4 text-slate-500">
-                        {item.date}
-                      </td>
+                      <th className="text-left py-3">Title</th>
+                      <th className="text-left py-3">Category</th>
+                      <th className="text-left py-3">Type</th>
+                      <th className="text-left py-3">Amount</th>
+                      <th className="text-left py-3">Date</th>
 
                     </tr>
 
-                  ))}
+                  </thead>
 
-                </tbody>
+                  <tbody>
 
-              </table>
+                    {transactions.map((item) => (
+
+                      <tr
+                        key={item.id}
+                        className="border-b hover:bg-slate-50 transition"
+                      >
+
+                        <td className="py-4 font-medium">
+                          {item.title}
+                        </td>
+
+                        <td className="py-4 text-slate-600">
+                          {item.category}
+                        </td>
+
+                        <td className="py-4">
+
+                          <span
+                            className={`px-3 py-1 rounded-full text-xs font-semibold ${
+                              item.type === "Income"
+                                ? "bg-emerald-100 text-emerald-700"
+                                : "bg-red-100 text-red-700"
+                            }`}
+                          >
+                            {item.type}
+                          </span>
+
+                        </td>
+
+                        <td
+                          className={`py-4 font-semibold ${
+                            item.type === "Income"
+                              ? "text-emerald-600"
+                              : "text-red-500"
+                          }`}
+                        >
+                          ₹{item.amount.toLocaleString()}
+                        </td>
+
+                        <td className="py-4 text-slate-500">
+                          {item.date}
+                        </td>
+
+                      </tr>
+
+                    ))}
+
+                  </tbody>
+
+                </table>
+
+              </div>
 
             </div>
 
           </div>
-
         </div>
       </div>
-    </div>
-  );
-}
+    );
+  }
 
-export default Finance;
+  export default Finance;

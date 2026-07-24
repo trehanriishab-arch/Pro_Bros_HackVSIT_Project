@@ -96,3 +96,6 @@ export const getCurrentUser = () => {
 export const logoutUser = () => {
   localStorage.removeItem(CURRENT_USER_KEY);
 };
+export const getCurrentUserEmail = () => {
+  return localStorage.getItem("sustainedu_current_user");
+};
