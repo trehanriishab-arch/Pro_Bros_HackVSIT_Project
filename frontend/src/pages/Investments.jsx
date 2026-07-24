@@ -2,6 +2,7 @@ import { useState } from "react";
 import SideBar from "../components/SideBar";
 import TopBar from "../components/TopBar";
 import InvestmentCard from "../components/InvestmentCard";
+import SIPCalculator from "../components/SIPCalculator";
 
 function Investments() {
   const [search, setSearch] = useState("");
@@ -74,7 +75,6 @@ function Investments() {
       <SideBar />
 
       <div className="flex-1">
-
         <TopBar />
 
         <div className="p-8">
@@ -87,7 +87,7 @@ function Investments() {
             Grow your money with AI-powered investment suggestions.
           </p>
 
-          {/* Portfolio */}
+          {/* Portfolio Overview */}
 
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5 mb-10">
 
@@ -129,7 +129,7 @@ function Investments() {
             className="w-full rounded-xl border p-4 mb-6"
           />
 
-          {/* Filters */}
+          {/* Risk Filter */}
 
           <div className="flex gap-3 flex-wrap mb-8">
 
@@ -151,7 +151,7 @@ function Investments() {
 
           </div>
 
-          {/* Cards */}
+          {/* Investment Cards */}
 
           <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-6">
 
@@ -166,7 +166,7 @@ function Investments() {
 
           </div>
 
-          {/* AI */}
+          {/* AI Advisor */}
 
           <div className="bg-white rounded-xl shadow p-6 mt-12">
 
@@ -181,11 +181,11 @@ function Investments() {
               </div>
 
               <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
-                Increase your SIP by ₹1000/month to reach your goals faster.
+                Increase your SIP by ₹1000/month to reach your financial goals faster.
               </div>
 
               <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
-                High-risk investments should not exceed 20% of your portfolio.
+                Keep high-risk investments below 20% of your total portfolio.
               </div>
 
             </div>
@@ -212,7 +212,7 @@ function Investments() {
 
                 <div
                   key={item}
-                  className="border rounded-lg p-4 text-center hover:bg-slate-50"
+                  className="border rounded-lg p-4 text-center hover:bg-slate-50 transition"
                 >
                   {item}
                 </div>
@@ -223,10 +223,12 @@ function Investments() {
 
           </div>
 
+          {/* SIP Calculator */}
+
+          <SIPCalculator />
+
         </div>
-
       </div>
-
     </div>
   );
 }
