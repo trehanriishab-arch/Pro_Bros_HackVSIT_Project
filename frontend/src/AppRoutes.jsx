@@ -7,6 +7,7 @@ import Education from "./pages/Education";
 import Investments from "./pages/Investments";
 import TimeManagement from "./pages/TimeManagement";
 import Profile from "./pages/Profile";
+import MyLearning from "./pages/MyLearning";
 
 function AppRoutes() {
   return (
@@ -18,6 +19,7 @@ function AppRoutes() {
       <Route path="/investments" element={<Investments />} />
       <Route path="/timemanagement" element={<TimeManagement />} />
       <Route path="/profile" element={<Profile />} />
+      <Route path="/my-learning" element={<MyLearning />} />
     </Routes>
   );
 }

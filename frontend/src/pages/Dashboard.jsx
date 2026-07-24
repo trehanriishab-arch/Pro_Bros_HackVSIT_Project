@@ -1,92 +1,201 @@
 import SideBar from "../components/SideBar";
 import TopBar from "../components/TopBar";
-import AssistantCard from "../components/AssistantCard";
-import OverviewCard from "../components/OverviewCard";
 
 function Dashboard() {
   return (
-    <div className="flex min-h-screen bg-slate-100">
+    <div className="flex bg-slate-100 min-h-screen">
+
       <SideBar />
 
       <div className="flex-1">
+
         <TopBar />
 
         <div className="p-8">
 
-          {/* Assistant Cards */}
-
           <h1 className="text-3xl font-bold text-slate-800">
-            Welcome to SustainEdu
+            Welcome Back 👋
           </h1>
 
-          <p className="text-slate-500 mt-2 mb-8">
-            Choose an assistant to continue.
+          <p className="text-slate-500 mt-2">
+            Everything you need to manage your learning journey in one place.
           </p>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+          <div className="grid lg:grid-cols-4 gap-6 mt-8">
 
-            <AssistantCard
-              title="Finance"
-              icon="💰"
-              description="Track income, expenses and sustainability."
-              path="/finance"
-            />
+            <div className="bg-white rounded-2xl shadow-sm p-6">
+              <h3 className="text-slate-500 text-sm">
+                Courses Enrolled
+              </h3>
 
-            <AssistantCard
-              title="Education"
-              icon="📚"
-              description="Study materials, notes and quizzes."
-              path="/education"
-            />
+              <h1 className="text-4xl font-bold mt-3">
+                8
+              </h1>
+            </div>
 
-            <AssistantCard
-              title="Investments"
-              icon="📈"
-              description="Learn investing and monitor your portfolio."
-              path="/investments"
-            />
+            <div className="bg-white rounded-2xl shadow-sm p-6">
+              <h3 className="text-slate-500 text-sm">
+                Tasks Today
+              </h3>
 
-            <AssistantCard
-              title="Time Management"
-              icon="⏰"
-              description="Plan your day and manage your schedule."
-              path="/timemanagement"
-            />
+              <h1 className="text-4xl font-bold mt-3">
+                5
+              </h1>
+            </div>
+
+            <div className="bg-white rounded-2xl shadow-sm p-6">
+              <h3 className="text-slate-500 text-sm">
+                Budget Left
+              </h3>
+
+              <h1 className="text-4xl font-bold mt-3">
+                ₹4,500
+              </h1>
+            </div>
+
+            <div className="bg-white rounded-2xl shadow-sm p-6">
+              <h3 className="text-slate-500 text-sm">
+                Learning Streak
+              </h3>
+
+              <h1 className="text-4xl font-bold mt-3">
+                🔥14
+              </h1>
+            </div>
 
           </div>
 
-          {/* Overview */}
+          <div className="grid lg:grid-cols-2 gap-6 mt-8">
 
-          <h2 className="text-2xl font-semibold mb-5">
-            Quick Overview
-          </h2>
+            <div className="bg-white rounded-2xl shadow-sm p-6">
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+              <h2 className="text-2xl font-bold">
+                Continue Learning
+              </h2>
 
-            <OverviewCard
-              title="Monthly Income"
-              value="₹4,50,000"
-            />
+              <div className="mt-6">
 
-            <OverviewCard
-              title="Monthly Expenses"
-              value="₹1,45,000"
-            />
+                <div className="flex justify-between">
 
-            <OverviewCard
-              title="Savings"
-              value="67.8%"
-            />
+                  <span>Complete React Developer</span>
 
-            <OverviewCard
-              title="Sustainability"
-              value="88/100"
-            />
+                  <span>72%</span>
+
+                </div>
+
+                <div className="w-full h-3 bg-slate-200 rounded-full mt-3">
+
+                  <div
+                    className="bg-emerald-500 h-3 rounded-full"
+                    style={{ width: "72%" }}
+                  />
+
+                </div>
+
+                <button className="mt-6 bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-3 rounded-xl">
+
+                  Resume Course
+
+                </button>
+
+              </div>
+
+            </div>
+
+            <div className="bg-white rounded-2xl shadow-sm p-6">
+
+              <h2 className="text-2xl font-bold">
+                Today's Tasks
+              </h2>
+
+              <div className="space-y-4 mt-6">
+
+                <div className="flex justify-between">
+                  <span>Finish React Module 5</span>
+                  <span>⏳</span>
+                </div>
+
+                <div className="flex justify-between">
+                  <span>Complete AI Assignment</span>
+                  <span>📌</span>
+                </div>
+
+                <div className="flex justify-between">
+                  <span>Revise DBMS Notes</span>
+                  <span>✅</span>
+                </div>
+
+                <div className="flex justify-between">
+                  <span>Practice DSA</span>
+                  <span>⏳</span>
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+          <div className="grid lg:grid-cols-2 gap-6 mt-8">
+
+            <div className="bg-white rounded-2xl shadow-sm p-6">
+
+              <h2 className="text-2xl font-bold">
+                AI Suggestions
+              </h2>
+
+              <div className="space-y-4 mt-6">
+
+                <div className="bg-blue-50 p-4 rounded-xl">
+                  🤖 Complete React before starting Next.js.
+                </div>
+
+                <div className="bg-emerald-50 p-4 rounded-xl">
+                  💡 A free Machine Learning course matches your interests.
+                </div>
+
+                <div className="bg-yellow-50 p-4 rounded-xl">
+                  💰 You have enough budget to purchase one premium course this month.
+                </div>
+
+              </div>
+
+            </div>
+
+            <div className="bg-white rounded-2xl shadow-sm p-6">
+
+              <h2 className="text-2xl font-bold">
+                Quick Access
+              </h2>
+
+              <div className="grid grid-cols-2 gap-4 mt-6">
+
+                <button className="bg-emerald-600 text-white rounded-xl py-4 hover:bg-emerald-700">
+                  Explore Courses
+                </button>
+
+                <button className="bg-slate-900 text-white rounded-xl py-4">
+                  Student Finance
+                </button>
+
+                <button className="border rounded-xl py-4 hover:bg-slate-100">
+                  My Learning
+                </button>
+
+                <button className="border rounded-xl py-4 hover:bg-slate-100">
+                  Study Planner
+                </button>
+
+              </div>
+
+            </div>
 
           </div>
 
         </div>
+
       </div>
+
     </div>
   );
 }
